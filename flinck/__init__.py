@@ -42,7 +42,7 @@ def parse_args(argv):
                         'genre', 'rating', 'runtime', 'title', 'year'],
                         nargs='+',
                         metavar='FIELD1 FIELD2',
-                        required=True,
+                        required=False,
                         help=('organize medias by...\n'
                               'Possible fields: {%(choices)s}'))
     parser.add_argument('--version',
@@ -89,7 +89,12 @@ def main(argv=None):
         print('Error: links root directory "%s" does not exist.' %
               config['link_root_dir'])
         exit(1)
-    linkers = [Linker(field) for field in args['by']]
+    # if 'by' arg is passed
+    if args['by']:
+        linkers = [Linker(field) for field in args['by']]
+    else:
+        linkers = 
+
     for fpath in recursive_glob(args['media_src']):
         item = brain.search_filename(fpath, args['by'])
         if item:
