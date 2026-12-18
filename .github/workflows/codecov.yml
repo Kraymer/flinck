@@ -13,7 +13,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@master
         with:
-          python-version: 3.8
+          python-version: 3.15
       - name: Generate coverage report
         run: |
           pip install mock pytest pytest-cov
